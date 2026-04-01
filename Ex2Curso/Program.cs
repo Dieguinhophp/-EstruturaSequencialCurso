@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Globalization;
 
 namespace Ex2Curso
 {
@@ -13,8 +14,8 @@ namespace Ex2Curso
             //Soma();
             //Area();
             //Produto();
-            Salario();
-            
+            //Salario();
+            Compra();
         }
 
         /*
@@ -85,7 +86,36 @@ namespace Ex2Curso
 
             Console.WriteLine(num);
             Console.WriteLine("Esse funcionario recebeu: R$ " + salario.ToString("F2"));
-           
+
+        }
+        /*   
+            Fazer um programa para ler o código de uma peça 1, o número de peças 1, o valor unitário de cada peça 1, o 
+            código de uma peça 2, o número de peças 2 e o valor unitário de cada peça 2. Calcule e mostre o valor a ser pago. 
+        */
+
+
+
+        static void Compra()
+        {
+            int peca1, peca2, quant1, quant2;
+            double preco1, preco2, valor;
+
+            Console.WriteLine("Escreva o numero da peça que deseja comprar. quantidade e valor unitário: ");
+            string[] vet1 = Console.ReadLine().Split(' ');
+             peca1 = int.Parse(vet1[0]);
+             quant1 = int.Parse(vet1[1]);
+             preco1 = double.Parse(vet1[2], CultureInfo.InvariantCulture);
+
+            Console.WriteLine("Escreva o numero da segunda peça que deseja comprar. quantidade e valor unitário: ");
+            string[] vet2 = Console.ReadLine().Split(' ');
+            peca2 = int.Parse(vet2[0]);
+            quant2 = int.Parse(vet2[1]);
+            preco2 = double.Parse(vet2[2], CultureInfo.InvariantCulture);
+
+            valor = preco1 * quant1 + preco2 * quant2;
+
+            Console.WriteLine("Valor total da sua compra é: R$ " + valor.ToString("F2", CultureInfo.InvariantCulture));
+
         }
     }
 }
