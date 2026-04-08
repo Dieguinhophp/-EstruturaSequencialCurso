@@ -12,10 +12,10 @@ namespace Ex2Curso
         static void Main(string[] args)
         {
             //Soma();
-            //Area();
+            Area();
             //Produto();
             //Salario();
-            Compra();
+            // Compra();
         }
 
         /*
